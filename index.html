@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>Souvik Pal | Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f6fb;
+      --card: rgba(255, 255, 255, .88);
+      --ink: #182230;
+      --muted: #697586;
+      --line: #e6eaf1;
+      --accent: #5b5ce2;
+      --accent-soft: #eeefff;
+      --shadow: 0 28px 80px rgba(29, 41, 67, .12);
+      --orb: rgba(120, 124, 255, .19);
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page: #111522;
+      --card: rgba(27, 33, 49, .92);
+      --ink: #f4f6fc;
+      --muted: #a4aec0;
+      --line: #343b4d;
+      --accent: #a4a1ff;
+      --accent-soft: #333254;
+      --shadow: 0 28px 80px rgba(0, 0, 0, .35);
+      --orb: rgba(106, 101, 255, .18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      color: var(--ink);
+      background: radial-gradient(ellipse at 18% 15%, var(--orb), transparent 36%),
+                  radial-gradient(ellipse at 90% 88%, var(--orb), transparent 34%), var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    button { font: inherit; }
+    .layout { width: min(100%, 920px); }
+    .topline { display: flex; align-items: center; justify-content: space-between; margin: 0 0 18px; }
+    .eyebrow { margin: 0; color: var(--muted); font-size: .76rem; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 9px; padding: 10px 14px;
+      border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink);
+      box-shadow: 0 4px 14px rgba(24, 34, 48, .04); cursor: pointer; transition: transform .18s ease, border-color .18s ease;
+    }
+    .theme-toggle:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .toggle-icon { font-size: 1rem; line-height: 1; }
+    .toggle-label { font-size: .82rem; font-weight: 700; }
+    .card {
+      position: relative; overflow: hidden; padding: clamp(28px, 6vw, 62px);
+      border: 1px solid var(--line); border-radius: 30px; background: var(--card); box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+    .card::before { position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: linear-gradient(90deg, var(--accent), #79c8dc); content: ""; }
+    .card-body { display: grid; grid-template-columns: minmax(0, 1fr) 240px; align-items: center; gap: clamp(28px, 5vw, 52px); }
+    .profile-copy { min-width: 0; }
+    .profile { display: grid; grid-template-columns: 166px 1fr; align-items: center; gap: clamp(24px, 5vw, 48px); }
+    .avatar {
+      display: grid; place-items: center; width: 166px; aspect-ratio: 1; border-radius: 27px;
+      color: #fff; background: linear-gradient(145deg, #8183ff, #4d4fc3); font-size: 3.5rem; font-weight: 750;
+      letter-spacing: -.08em; box-shadow: 0 16px 34px rgba(91, 92, 226, .28);
+    }
+    .status { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; color: var(--muted); font-size: .82rem; font-weight: 650; }
+    .status::before { width: 8px; height: 8px; border-radius: 50%; background: #43b581; box-shadow: 0 0 0 4px rgba(67, 181, 129, .13); content: ""; }
+    h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.03; letter-spacing: -.065em; }
+    .role { margin: 14px 0 0; color: var(--accent); font-size: clamp(1rem, 2.2vw, 1.2rem); font-weight: 700; }
+    .intro { max-width: 54ch; margin: 38px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.75; }
+    .skills-section { margin-top: 35px; padding-top: 27px; border-top: 1px solid var(--line); }
+    .section-heading { margin: 0 0 16px; font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill { padding: 10px 15px; border: 1px solid transparent; border-radius: 12px; color: var(--accent); background: var(--accent-soft); font-size: .9rem; font-weight: 700; }
+    .footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 38px; color: var(--muted); font-size: .8rem; }
+    .footer span:last-child { color: var(--accent); font-weight: 700; }
+    .visual { position: relative; display: grid; align-content: center; gap: 13px; padding: 18px; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(155deg, var(--accent-soft), var(--card) 75%); }
+    .visual::before, .visual::after { position: absolute; width: 110px; height: 110px; border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent); border-radius: 50%; content: ""; }
+    .visual::before { top: -56px; right: -44px; }
+    .visual::after { bottom: -65px; left: -60px; width: 145px; height: 145px; }
+    .visual-label { position: relative; z-index: 1; margin: 0; color: var(--muted); font-size: .67rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .snippet-grid { position: relative; z-index: 1; display: grid; gap: 7px; }
+    .snippet { padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); box-shadow: 0 5px 14px rgba(24, 34, 48, .06); }
+    .snippet code { display: block; overflow: hidden; color: var(--muted); font: 600 .61rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; text-overflow: ellipsis; white-space: nowrap; }
+    .snippet code strong { color: var(--accent); }
+    .pipeline { position: relative; z-index: 1; padding: 10px; border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: 11px; background: color-mix(in srgb, var(--card) 80%, transparent); }
+    .pipeline-caption { margin: 0 0 9px; color: var(--muted); font-size: .58rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .pipeline-flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: center; gap: 3px; }
+    .pipeline-stage { display: grid; justify-items: center; gap: 4px; min-width: 0; color: var(--muted); font-size: .5rem; font-weight: 750; }
+    .pipeline-node { display: grid; place-items: center; width: 25px; height: 25px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius: 7px; color: var(--accent); background: var(--accent-soft); font-size: .58rem; font-weight: 900; }
+    .pipeline-arrow { margin-top: -11px; color: var(--accent); font-size: .65rem; }
+    @media (max-width: 800px) {
+      .card-body { grid-template-columns: 1fr; }
+      .visual { max-width: 420px; width: 100%; justify-self: center; }
+    }
+    @media (max-width: 600px) {
+      body { padding: 20px 14px; }
+      .topline { margin-bottom: 14px; }
+      .card { border-radius: 23px; }
+      .card-body { grid-template-columns: 1fr; gap: 27px; }
+      .profile { grid-template-columns: 1fr; gap: 23px; }
+      .avatar { width: 104px; border-radius: 21px; font-size: 2.6rem; }
+      .intro { margin-top: 28px; font-size: .94rem; }
+      .skills-section { margin-top: 28px; }
+      .footer { margin-top: 30px; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="layout">
+    <div class="topline">
+      <p class="eyebrow">Personal profile</p>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="toggle-icon" aria-hidden="true">☾</span>
+        <span class="toggle-label">Dark mode</span>
+      </button>
+    </div>
+    <article class="card" aria-labelledby="profile-name">
+      <div class="card-body">
+        <div class="profile-copy">
+          <section class="profile">
+            <div class="avatar" aria-hidden="true">SP</div>
+            <div>
+              <p class="status">Formerly Systems Engineer at Tata Consultancy Services</p>
+              <h1 id="profile-name">Souvik Pal</h1>
+              <p class="role">Software Engineer</p>
+            </div>
+          </section>
+          <p class="intro">Computer Science and Engineering graduate focused on building robust back-end systems, cloud infrastructure, and DevOps pipelines. Experienced in high-performance API development, database optimization, and containerization.</p>
+          <section class="skills-section" aria-labelledby="skills-heading">
+            <h2 class="section-heading" id="skills-heading">Technical skills</h2>
+            <div class="skills">
+              <span class="skill">Python</span>
+              <span class="skill">SQL</span>
+              <span class="skill">Docker</span>
+            </div>
+          </section>
+        </div>
+        <aside class="visual" aria-label="Illustration of the Python, SQL, and Docker toolkit">
+          <p class="visual-label">Build · ship · repeat</p>
+          <div class="snippet-grid" aria-hidden="true">
+            <div class="snippet"><code><strong>def</strong> build_ideas():</code></div>
+            <div class="snippet"><code><strong>SELECT</strong> status <strong>FROM</strong> jobs;</code></div>
+            <div class="snippet"><code><strong>FROM</strong> python:3.12-slim</code></div>
+          </div>
+          <div class="pipeline" aria-label="Continuous integration and delivery pipeline">
+            <p class="pipeline-caption">CI / CD pipeline</p>
+            <div class="pipeline-flow" aria-hidden="true">
+              <span class="pipeline-stage"><i class="pipeline-node">↥</i>Push</span><span class="pipeline-arrow">›</span>
+              <span class="pipeline-stage"><i class="pipeline-node">⚙</i>Build</span><span class="pipeline-arrow">›</span>
+              <span class="pipeline-stage"><i class="pipeline-node">✓</i>Test</span><span class="pipeline-arrow">›</span>
+              <span class="pipeline-stage"><i class="pipeline-node">⇧</i>Deploy</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <footer class="footer"><span>Building reliable systems</span><span>Backend · Cloud · DevOps</span></footer>
+    </article>
+  </main>
+  <script>
+    const toggle = document.querySelector('#theme-toggle');
+    const savedTheme = localStorage.getItem('profile-theme');
+    if (savedTheme === 'dark') document.documentElement.dataset.theme = 'dark';
+
+    function updateToggle() {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      toggle.setAttribute('aria-pressed', String(dark));
+      toggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
+      toggle.querySelector('.toggle-icon').textContent = dark ? '☀' : '☾';
+      toggle.querySelector('.toggle-label').textContent = dark ? 'Light mode' : 'Dark mode';
+    }
+    updateToggle();
+    toggle.addEventListener('click', () => {
+      const dark = document.documentElement.dataset.theme !== 'dark';
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      if (!dark) delete document.documentElement.dataset.theme;
+      localStorage.setItem('profile-theme', dark ? 'dark' : 'light');
+      updateToggle();
+    });
+  </script>
+</body>
+</html>
